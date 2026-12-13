@@ -200,7 +200,6 @@ section.block { padding: clamp(30px, 5vw, 52px) 0; }
 .calc-layout { display: grid; gap: 20px; }
 @media (min-width: 900px) {
   .calc-layout { grid-template-columns: 380px minmax(0, 1fr); align-items: start; }
-  .calc-form-wrap { position: sticky; top: 78px; }
 }
 .field { margin-bottom: 18px; }
 .field:last-child { margin-bottom: 0; }

@@ -116,7 +116,7 @@
     var vals = [];
     rows.forEach(function (r) { if (vals.indexOf(r[key]) < 0) vals.push(r[key]); });
     vals.sort(function (a, b) { return a - b; });
-    if (vals.length === 1) return money(vals[0]);
+    if (vals.length === 1) return vals[0] === 0 ? '–' : money(vals[0]);
     return fmt(vals[0]) + '~' + fmt(vals[vals.length - 1]) + '원';
   }
 
