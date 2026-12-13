@@ -152,7 +152,6 @@
     $('kpi-total-sub').textContent = t.localGrant > 0
       ? '지자체 지원금 ' + fmt(t.localGrant) + '원 포함'
       : '아동수당 확대분 제외';
-    $('kpi-cash-sub').textContent = '부모급여 ' + fmt(t.cashParent) + ' · 양육수당 ' + fmt(t.cashHome) + ' · 아동수당 ' + fmt(t.cashChild);
     $('kpi-life').textContent = money(plan.lifetime.all);
     $('kpi-life-sub').textContent = '아동수당 ' + fmt(plan.lifetime.childAllowance) + '원 포함 (만 ' + plan.extended.lastAge + '세까지)';
 
