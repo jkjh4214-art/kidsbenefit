@@ -75,6 +75,14 @@
     ms.value = String(state.birthMonth);
   }
 
+  function normalizeSwitch() {
+    if (state.switchMonth < 1) state.switchMonth = 1;
+    if (state.switchMonth > 107) state.switchMonth = 107;
+    if ((state.switchCare === 'kg-public' || state.switchCare === 'kg-private') && state.switchMonth < 36) {
+      state.switchMonth = 36;
+    }
+  }
+
   function syncControls() {
     $('birth-year').value = String(state.birthYear);
     $('birth-month').value = String(state.birthMonth);
@@ -358,10 +366,7 @@
     var sm = parseInt($('switch-month').value, 10);
     if (sm >= 1 && sm <= 107) state.switchMonth = sm;
     state.switchCare = $('switch-care').value;
-    if ((state.switchCare === 'kg-public' || state.switchCare === 'kg-private') && state.switchMonth < 36) {
-      state.switchMonth = 36;
-      $('switch-month').value = '36';
-    }
+    normalizeSwitch();
     var lg = parseInt($('local-grant').value, 10);
     state.localGrantMan = (lg > 0 && lg <= 100000) ? lg : 0;
 
@@ -380,9 +385,9 @@
     $('birth-year').addEventListener('change', onChange);
     $('birth-month').addEventListener('change', onChange);
     $('switch-enable').addEventListener('change', onChange);
-    $('switch-month').addEventListener('input', onChange);
+    $('switch-month').addEventListener('change', onChange);
     $('switch-care').addEventListener('change', onChange);
-    $('local-grant').addEventListener('input', onChange);
+    $('local-grant').addEventListener('change', onChange);
 
     $('parity-group').addEventListener('click', function (ev) {
       var btn = ev.target.closest('[data-parity]');
@@ -463,6 +468,7 @@
     if (saved && saved !== 'auto') document.documentElement.setAttribute('data-theme', saved);
 
     readUrl();
+    normalizeSwitch();
     fillSelects();
     syncControls();
     writeUrl();
