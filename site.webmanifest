@@ -1,0 +1,15 @@
+{
+  "name": "아이플랜 — 0~8세 아이 지원금 타임라인",
+  "short_name": "아이플랜",
+  "description": "2026년 기준 부모급여·아동수당·가정양육수당·보육료·유아학비·첫만남이용권을 0~8세 월별로 계산합니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbf8f2",
+  "theme_color": "#1c6e5a",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
