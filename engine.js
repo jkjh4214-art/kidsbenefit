@@ -151,6 +151,10 @@
       switchMonth = null;
     }
     if (switchMonth !== null && switchMonth < 1) switchMonth = null;
+    // 유치원은 만 3세(36개월)부터 → 그 전에 바꾸려 하면 36개월로 맞춘다
+    if (switchMonth !== null && (switchCare === 'kg-public' || switchCare === 'kg-private') && switchMonth < 36) {
+      switchMonth = 36;
+    }
     var localGrant = Math.max(0, Number(opts.localGrant) || 0);
 
     // 보육료·유아학비·양육수당을 받는 마지막 달 (초등 입학 전 2월, 최대 85개월)

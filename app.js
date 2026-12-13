@@ -358,6 +358,10 @@
     var sm = parseInt($('switch-month').value, 10);
     if (sm >= 1 && sm <= 107) state.switchMonth = sm;
     state.switchCare = $('switch-care').value;
+    if ((state.switchCare === 'kg-public' || state.switchCare === 'kg-private') && state.switchMonth < 36) {
+      state.switchMonth = 36;
+      $('switch-month').value = '36';
+    }
     var lg = parseInt($('local-grant').value, 10);
     state.localGrantMan = (lg > 0 && lg <= 100000) ? lg : 0;
 
