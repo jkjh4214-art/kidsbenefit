@@ -20,6 +20,8 @@
   --accent-soft: #fbeee3;
   --violet: #5b5aa8;
   --violet-soft: #eeeefb;
+  --gift: #8a6d12;
+  --gift-soft: #fbf3d9;
   --danger: #a5332f;
   --warn-soft: #fff6e0;
   --warn-line: #ecd9a6;
@@ -51,6 +53,8 @@
     --accent-soft: #33251b;
     --violet: #a8a7ee;
     --violet-soft: #22223a;
+    --gift: #e3cd77;
+    --gift-soft: #322c17;
     --danger: #f08d88;
     --warn-soft: #302a17;
     --warn-line: #5c4e22;
@@ -75,6 +79,8 @@
   --accent-soft: #33251b;
   --violet: #a8a7ee;
   --violet-soft: #22223a;
+  --gift: #e3cd77;
+  --gift-soft: #322c17;
   --danger: #f08d88;
   --warn-soft: #302a17;
   --warn-line: #5c4e22;
@@ -445,6 +451,119 @@ details[open] .chev { transform: rotate(90deg); }
 .copy-toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 .updated { font-size: .78rem; color: var(--ink-3); margin-top: 10px; }
+
+/* ── 2026 ↔ 2027 기준 전환 ──────────────────────────── */
+.scheme-bar {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 14px 16px; margin-bottom: 18px;
+  box-shadow: var(--shadow-sm);
+}
+.scheme-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-bottom: 10px; }
+.scheme-title { font-size: .84rem; font-weight: 800; color: var(--ink-2); letter-spacing: -.01em; }
+.scheme-badge, .badge-reform {
+  display: inline-block; font-size: .7rem; font-weight: 700; line-height: 1.35;
+  color: var(--accent); background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  border-radius: 999px; padding: 3px 10px;
+}
+.scheme-hint { margin: 9px 0 0; }
+.scheme-hint b { color: var(--ink); }
+
+.flag-reform {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.link-btn {
+  border: 0; background: none; padding: 0; margin: 0 0 0 2px;
+  font: inherit; font-weight: 700; color: var(--brand);
+  text-decoration: underline; text-underline-offset: 2px; cursor: pointer;
+}
+
+.kpi.gift { border-color: color-mix(in srgb, var(--gift) 30%, var(--line)); background: var(--gift-soft); }
+.kpi.gift .k-value { color: var(--gift); }
+.dot.gift { background: var(--gift); }
+.seg-gift { background: var(--gift); }
+
+.note-list {
+  list-style: none; margin: 0 0 16px; padding: 10px 13px;
+  background: var(--surface-2); border: 1px dashed var(--line-strong);
+  border-radius: 10px; font-size: .8rem; color: var(--ink-2); line-height: 1.55;
+}
+.note-list li { position: relative; padding-left: 13px; }
+.note-list li + li { margin-top: 5px; }
+.note-list li::before { content: '·'; position: absolute; left: 2px; color: var(--ink-3); }
+
+/* ── 현행 vs 개편 비교 카드 ──────────────────────────── */
+.compare {
+  margin-top: 16px; padding: 14px 14px 12px;
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--line));
+  background: var(--surface); border-radius: var(--radius-sm);
+}
+.compare-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 10px; }
+.compare-head h3 { margin: 0; font-size: .95rem; }
+.compare-tag {
+  font-size: .68rem; font-weight: 700; color: var(--ink-3);
+  border: 1px solid var(--line-strong); border-radius: 999px; padding: 1px 7px;
+}
+.cmp-head, .cmp-row {
+  display: grid; grid-template-columns: minmax(64px, 1.25fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 4px 6px; align-items: center; font-size: .8rem;
+}
+.cmp-head {
+  font-size: .68rem; font-weight: 700; color: var(--ink-3);
+  padding-bottom: 6px; border-bottom: 1px solid var(--line);
+}
+.cmp-head span:nth-child(2), .cmp-head span:nth-child(3) { text-align: right; }
+.cmp-row { padding: 6px 0; border-bottom: 1px dashed var(--line); }
+.cmp-label { color: var(--ink-2); font-weight: 600; }
+.cmp-val { text-align: right; color: var(--ink-2); white-space: nowrap; }
+.cmp-val.strong { color: var(--ink); font-weight: 800; }
+.cmp-diff {
+  justify-self: end; font-size: .72rem; font-weight: 800; white-space: nowrap;
+  border-radius: 999px; padding: 1px 7px;
+}
+.cmp-diff.up { color: var(--brand-ink); background: var(--brand-soft); }
+.cmp-diff.down { color: var(--danger); background: color-mix(in srgb, var(--danger) 10%, transparent); }
+.cmp-diff.same { color: var(--ink-3); background: var(--surface-2); }
+.cmp-sum {
+  display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; align-items: center;
+  margin-top: 10px; padding: 9px 10px; border-radius: 9px;
+  background: var(--accent-soft); font-size: .78rem; color: var(--ink-2); line-height: 1.45;
+}
+.cmp-sum > span:first-child { font-weight: 600; }
+.cmp-sum .num { font-weight: 800; color: var(--ink); white-space: nowrap; }
+.cmp-sum .cmp-diff { grid-column: 2; }
+.compare-foot { margin: 10px 0 0; font-size: .74rem; color: var(--ink-3); line-height: 1.5; }
+
+/* ── 2027 개편안 섹션 ───────────────────────────────── */
+.reform-status { margin-bottom: 18px; }
+.status-list {
+  list-style: none; margin: 10px 0 0; padding: 0;
+  font-size: .82rem; color: var(--ink-2); line-height: 1.6;
+}
+.status-list li { position: relative; padding-left: 13px; }
+.status-list li + li { margin-top: 4px; }
+.status-list li::before { content: '·'; position: absolute; left: 2px; color: var(--ink-3); }
+.status-list b { color: var(--ink); }
+.reform-caution {
+  margin: 16px 0 0; padding: 11px 13px; border-radius: 10px;
+  background: var(--warn-soft); border: 1px solid var(--warn-line);
+  font-size: .79rem; color: var(--ink-2); line-height: 1.55;
+}
+.tag-reform {
+  display: inline-block; font-size: .64rem; font-weight: 700; vertical-align: middle;
+  color: var(--accent); background: var(--accent-soft);
+  border-radius: 999px; padding: 1px 7px; margin-left: 4px;
+}
+.benefit.is-reform { border-color: color-mix(in srgb, var(--accent) 32%, var(--line)); }
+.guide-table tr.row-reform td { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+
+@media (max-width: 420px) {
+  .cmp-head, .cmp-row { font-size: .76rem; grid-template-columns: minmax(58px, 1.2fr) minmax(0, 1fr) minmax(0, 1fr) auto; }
+  .cmp-diff { font-size: .68rem; padding: 1px 6px; }
+  .cmp-sum { font-size: .74rem; }
+  .kpi .k-value { white-space: normal; }
+}
 
 @media print {
   .site-header, .hero-actions, .form-actions, .copy-toast, .family, .site-footer { display: none !important; }
