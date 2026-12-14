@@ -385,10 +385,13 @@
   function renderBands(plan, reformShown) {
     var body = $('band-body');
     var thead = document.querySelector('#band-table thead tr');
+    // 기관 바우처가 0원인 조건(가정양육)에서는 빈 열을 빼서 모바일 폭을 아낀다
+    var showVoucher = plan.totals.voucher > 0;
     if (thead) {
-      thead.innerHTML = reformShown
-        ? '<th scope="col">연령</th><th scope="col">현금/월</th><th scope="col">상품권/월</th><th scope="col">바우처/월</th><th scope="col">이 구간 합계</th><th scope="col">누적 합계</th>'
-        : '<th scope="col">연령</th><th scope="col">현금/월</th><th scope="col">바우처/월</th><th scope="col">이 구간 합계</th><th scope="col">누적 합계</th>';
+      thead.innerHTML = '<th scope="col">연령</th><th scope="col">현금/월</th>' +
+        (reformShown ? '<th scope="col">상품권/월</th>' : '') +
+        (showVoucher ? '<th scope="col">바우처/월</th>' : '') +
+        '<th scope="col">이 구간 합계</th><th scope="col">누적 합계</th>';
     }
     body.innerHTML = '';
     var cumulative = 0;
@@ -404,21 +407,19 @@
       tr.innerHTML = '<td>' + b.band + '</td>' +
         '<td class="num' + (b.cash === 0 ? ' zero' : '') + '">' + cashMonth + '</td>' +
         (reformShown ? '<td class="num' + ((b.childVoucher || 0) === 0 ? ' zero' : '') + '">' + giftMonth + '</td>' : '') +
-        '<td class="num' + (b.voucher === 0 ? ' zero' : '') + '">' + vouchMonth + '</td>' +
+        (showVoucher ? '<td class="num' + (b.voucher === 0 ? ' zero' : '') + '">' + vouchMonth + '</td>' : '') +
         '<td class="num">' + (total ? fmt(total) + '원' : '–') + '</td>' +
         '<td class="num dim">' + fmt(cumulative) + '원</td>';
       body.appendChild(tr);
     });
-    var colCount = reformShown ? 6 : 5;
     var trSum = document.createElement('tr');
     trSum.className = 'sum-row';
     trSum.innerHTML = '<td>합계</td>' +
       '<td class="num">' + fmt(plan.totals.cash) + '원</td>' +
       (reformShown ? '<td class="num">' + fmt(plan.totals.childVoucher) + '원</td>' : '') +
-      '<td class="num">' + fmt(plan.totals.voucher) + '원</td>' +
+      (showVoucher ? '<td class="num">' + fmt(plan.totals.voucher) + '원</td>' : '') +
       '<td class="num">' + fmt(plan.totals.grand) + '원</td>' +
       '<td class="num">' + fmt(plan.totals.grand) + '원</td>';
-    trSum.dataset.cols = String(colCount);
     body.appendChild(trSum);
   }
 
@@ -458,6 +459,7 @@
 
     wrap.innerHTML = '';
     var supportEnd = plan.supportEnd;
+    var monthVoucher = plan.totals.voucher > 0;
 
     plan.bands.forEach(function (b) {
       var rows = plan.rows.filter(function (r) { return r.band === b.band; });
@@ -477,9 +479,10 @@
       scroller.className = 'table-scroll';
       var table = document.createElement('table');
       table.className = 'month-table';
-      table.innerHTML = reformShown
-        ? '<thead><tr><th>월령</th><th>시기</th><th>형태</th><th>현금</th><th>상품권</th><th>바우처</th><th>메모</th></tr></thead>'
-        : '<thead><tr><th>월령</th><th>시기</th><th>형태</th><th>현금</th><th>바우처</th><th>메모</th></tr></thead>';
+      table.innerHTML = '<thead><tr><th>월령</th><th>시기</th><th>형태</th><th>현금</th>' +
+        (reformShown ? '<th>상품권</th>' : '') +
+        (monthVoucher ? '<th>바우처</th>' : '') +
+        '<th>메모</th></tr></thead>';
       var tb = document.createElement('tbody');
 
       rows.forEach(function (r) {
@@ -504,7 +507,7 @@
           '<td class="dim">' + CARE_LABEL[r.care] + '</td>' +
           '<td class="num' + (r.cash === 0 ? ' zero' : '') + '">' + zeroDash(r.cash) + '</td>' +
           (reformShown ? '<td class="num' + ((r.childVoucher || 0) === 0 ? ' zero' : '') + '">' + zeroDash(r.childVoucher || 0) + '</td>' : '') +
-          '<td class="num' + (r.voucher === 0 ? ' zero' : '') + '">' + zeroDash(r.voucher) + '</td>' +
+          (monthVoucher ? '<td class="num' + (r.voucher === 0 ? ' zero' : '') + '">' + zeroDash(r.voucher) + '</td>' : '') +
           '<td class="dim">' + note + '</td>';
         tb.appendChild(tr);
       });
