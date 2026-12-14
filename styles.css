@@ -370,10 +370,12 @@ details.age-group .month-table th, details.age-group .month-table td { padding: 
 @media (max-width: 560px) {
   th, td { padding: 7px 6px; }
   table { font-size: .8rem; }
-  .band-table, .month-table { font-size: .78rem; }
-  .band-table th, .band-table td, .month-table th, .month-table td { padding: 6px 5px; }
+  .band-table, .month-table { font-size: .74rem; }
+  .band-table th, .band-table td, .month-table th, .month-table td { padding: 6px 4px; }
   .guide-table th, .guide-table td { padding: 7px 6px; }
-  .month-table td:last-child, .month-table th:last-child { min-width: 96px; }
+  .month-table td:last-child, .month-table th:last-child { min-width: 88px; }
+  /* 좁은 화면에서는 누적 열을 빼서 표가 카드 폭에 들어오게 한다 */
+  .band-table th:last-child, .band-table td:last-child { display: none; }
 }
 .chev { transition: transform .15s ease; color: var(--ink-3); }
 details[open] .chev { transform: rotate(90deg); }
