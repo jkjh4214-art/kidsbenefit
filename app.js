@@ -116,7 +116,8 @@
     setPressed('scheme-group', 'scheme', state.scheme);
     setPressed('region-group', 'region', state.region);
 
-    var reform = state.scheme === '2027';
+    // 화면에 실제로 개편안 금액이 나오는 경우에만 배지·지역 선택·캡션을 바꾼다
+    var reform = state.scheme === '2027' && E.isReformEligible(state.birthYear, state.birthMonth);
     $('scheme-badge').hidden = !reform;
     $('region-field').hidden = !reform;
     $('region-note').hidden = !reform;

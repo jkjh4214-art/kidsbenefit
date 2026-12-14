@@ -433,7 +433,7 @@
     if (birthYear === 2027 && birthMonth <= 6) {
       notes.push('2027년 1~6월 출생아는 출생월부터 기존 급여를 먼저 받고, 7월에 개편 급여와의 차액을 일괄 정산합니다(총액은 아래 개편안 금액과 같습니다).');
     }
-    if (care0 === 'daycare' || switchCare === 'daycare') {
+    if (care0 === 'daycare' || (switchMonth !== null && switchCare === 'daycare')) {
       notes.push('개편 후 0~1세 어린이집 보육료를 어떤 방식으로 지원하는지는 아직 공표되지 않아, 보육료 바우처를 2026년 단가로 계산했습니다.');
     }
 
