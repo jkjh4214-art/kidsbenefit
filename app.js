@@ -316,7 +316,7 @@
       { label: '만 13세까지', a: currentPlan.lifetime.all, b: reformPlan.lifetime.all, unit: '총' }
     ];
 
-    var html = '<div class="cmp-head"><span>항목</span><span>현행 2026</span><span>2027 개편안</span><span>차액</span></div>';
+    var html = '<div class="cmp-head"><span>항목</span><span>현행 2026</span><span>2027 개편</span><span>차액</span></div>';
     rows.forEach(function (r) {
       html += '<div class="cmp-row">' +
         '<span class="cmp-label">' + r.label + '</span>' +
