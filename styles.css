@@ -205,6 +205,8 @@ section.block { padding: clamp(30px, 5vw, 52px) 0; }
 
 /* ── 입력 폼 ──────────────────────────────────────────── */
 .calc-layout { display: grid; gap: 20px; }
+/* 그리드 아이템의 자동 최소폭 때문에 내부 표가 페이지를 밀어내지 않도록 */
+.calc-layout > * { min-width: 0; }
 @media (min-width: 900px) {
   .calc-layout { grid-template-columns: 380px minmax(0, 1fr); align-items: start; }
 }
@@ -339,7 +341,7 @@ select:focus, input:focus {
 .chart-row .c-val { font-size: .76rem; text-align: right; color: var(--ink-2); font-weight: 600; }
 
 /* ── 표 ───────────────────────────────────────────────── */
-.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
 table { border-collapse: collapse; width: 100%; font-size: .88rem; }
 th, td { padding: 9px 10px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
 th:first-child, td:first-child { text-align: left; }
@@ -363,6 +365,16 @@ details.age-group > summary .sum-right { font-size: .82rem; color: var(--ink-2);
 details.age-group[open] > summary { border-bottom: 1px solid var(--line); background: var(--surface-2); }
 details.age-group .month-table { font-size: .84rem; }
 details.age-group .month-table th, details.age-group .month-table td { padding: 7px 10px; }
+.month-table td:last-child, .month-table th:last-child { white-space: normal; min-width: 118px; }
+
+@media (max-width: 560px) {
+  th, td { padding: 7px 6px; }
+  table { font-size: .8rem; }
+  .band-table, .month-table { font-size: .78rem; }
+  .band-table th, .band-table td, .month-table th, .month-table td { padding: 6px 5px; }
+  .guide-table th, .guide-table td { padding: 7px 6px; }
+  .month-table td:last-child, .month-table th:last-child { min-width: 96px; }
+}
 .chev { transition: transform .15s ease; color: var(--ink-3); }
 details[open] .chev { transform: rotate(90deg); }
 

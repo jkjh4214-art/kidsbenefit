@@ -486,7 +486,6 @@
 
       if (m === 0) {
         rowNotes.unshift('출생');
-        rowNotes.push('아동기본수당은 현금 ' + fmt(kb.cash) + '원 + 상품권 ' + fmt(kb.voucher) + '원');
       } else if (m === 12) {
         rowNotes.push(careBonus > 0 ? '가정보육 가산금 1세 구간 계속' : '가정보육 가산금 없음(어린이집 이용)');
       } else if (m === bonus.toMonthExclusive) {
