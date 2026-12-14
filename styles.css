@@ -506,7 +506,7 @@ details[open] .chev { transform: rotate(90deg); }
   border: 1px solid var(--line-strong); border-radius: 999px; padding: 1px 7px;
 }
 .cmp-head, .cmp-row {
-  display: grid; grid-template-columns: minmax(64px, 1.25fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+  display: grid; grid-template-columns: minmax(56px, 1fr) 74px 74px 68px;
   gap: 4px 6px; align-items: center; font-size: .8rem;
 }
 .cmp-head {
@@ -515,6 +515,7 @@ details[open] .chev { transform: rotate(90deg); }
 }
 .cmp-head span:nth-child(2), .cmp-head span:nth-child(3) { text-align: right; }
 .cmp-row { padding: 6px 0; border-bottom: 1px dashed var(--line); }
+.cmp-row .cmp-diff { margin-right: 1px; }
 .cmp-label { color: var(--ink-2); font-weight: 600; }
 .cmp-val { text-align: right; color: var(--ink-2); white-space: nowrap; }
 .cmp-val.strong { color: var(--ink); font-weight: 800; }
@@ -559,7 +560,7 @@ details[open] .chev { transform: rotate(90deg); }
 .guide-table tr.row-reform td { background: color-mix(in srgb, var(--accent) 6%, transparent); }
 
 @media (max-width: 420px) {
-  .cmp-head, .cmp-row { font-size: .76rem; grid-template-columns: minmax(58px, 1.2fr) minmax(0, 1fr) minmax(0, 1fr) auto; }
+  .cmp-head, .cmp-row { font-size: .74rem; grid-template-columns: minmax(50px, 1fr) 64px 64px 60px; gap: 3px 4px; }
   .cmp-diff { font-size: .68rem; padding: 1px 6px; }
   .cmp-sum { font-size: .74rem; }
   .kpi .k-value { white-space: normal; }
